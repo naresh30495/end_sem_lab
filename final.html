@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Marks Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    input {
+      margin-bottom: 10px;
+      padding: 5px;
+      width: 250px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      cursor: pointer;
+      background-color: #f2f2f2;
+    }
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Student Marks Table</h2>
+
+<input type="text" id="searchInput" placeholder="Filter by name...">
+
+<table id="marksTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Name</th>
+      <th onclick="sortTable(1)">Math</th>
+      <th onclick="sortTable(2)">Science</th>
+      <th onclick="sortTable(3)">English</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Alice</td><td>85</td><td>90</td><td>88</td></tr>
+    <tr><td>Bob</td><td>78</td><td>82</td><td>80</td></tr>
+    <tr><td>Charlie</td><td>92</td><td>87</td><td>85</td></tr>
+    <tr><td>Diana</td><td>70</td><td>75</td><td>72</td></tr>
+    <tr><td>Edward</td><td>88</td><td>91</td><td>89</td></tr>
+  </tbody>
+</table>
+
+<script>
+  // Filtering function
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#marksTable tbody tr");
+    rows.forEach(row => {
+      let name = row.cells[0].textContent.toLowerCase();
+      row.style.display = name.includes(filter) ? "" : "none";
+    });
+  });
+
+  // Sorting function
+  function sortTable(n) {
+    let table = document.getElementById("marksTable");
+    let rows = Array.from(table.rows).slice(1); // skip header
+    let asc = table.getAttribute("data-sort-dir") !== "asc";
+    rows.sort((a, b) => {
+      let x = a.cells[n].textContent;
+      let y = b.cells[n].textContent;
+      if (!isNaN(x) && !isNaN(y)) { // numeric sort
+        return asc ? x - y : y - x;
+      } else { // text sort
+        return asc ? x.localeCompare(y) : y.localeCompare(x);
+      }
+    });
+    rows.forEach(row => table.tBodies[0].appendChild(row));
+    table.setAttribute("data-sort-dir", asc ? "asc" : "desc");
+  }
+</script>
+
+</body>
+</html>
